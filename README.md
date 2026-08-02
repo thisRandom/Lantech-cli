@@ -7,11 +7,14 @@ LanTech 博客 CLI 工具。让 AI agent 通过命令行管理博客内容，无
 ### 从 OSS 安装（推荐）
 
 ```bash
-# 下载并全局安装
-curl -s -H "Referer: https://lantech.top" \
-  https://oss.lantech.top/cli/lantech-cli.tgz \
+# 下载并全局安装（把 X.Y.Z 换成当前版本号）
+curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
   | tar xz && cd package && npm install -g . && cd ..
 ```
+
+> **当前最新版本号**：`curl https://lantech.top/api/version/check?platform=cli` 返回的 `data.version`。
+>
+> `npm install -g` 会自动触发 postinstall，把 skill 注册到 `~/.claude/skills/lantech-cli/SKILL.md`。装完新开一个 Claude 会话，输入 `/lantech-cli` 即可让 agent 通过本 CLI 管理博客。
 
 ### 本地开发
 
@@ -200,8 +203,7 @@ lantech-cli system status
 ### 第一步：安装 CLI
 
 ```bash
-curl -s -H "Referer: https://lantech.top" \
-  https://oss.lantech.top/cli/lantech-cli.tgz \
+curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
   | tar xz && cd package && npm install -g . && cd ..
 ```
 
@@ -259,20 +261,25 @@ lantech-cli article publish <id>
 
 ## 更新
 
+先查最新版本号：
+
 ```bash
-# 一键更新到最新版本
-lantech-cli update
+curl https://lantech.top/api/version/check?platform=cli
 ```
 
-也可以手动重装（等价于上面命令）：
+如果 `data.version` 比当前版本（`lantech-cli -V`）新，用新版本号重新执行安装命令即可。卸载旧版本再装新的：
 
 ```bash
-npm install -g https://oss.lantech.top/cli/lantech-cli.tgz
+npm uninstall -g lantech-cli
+curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
+  | tar xz && cd package && npm install -g . && cd ..
 ```
 
 ## 卸载
 
 ```bash
 npm uninstall -g lantech-cli
+# 顺手清掉 skill 和配置
+rm -rf ~/.claude/skills/lantech-cli
 rm -rf ~/.lantech
 ```
