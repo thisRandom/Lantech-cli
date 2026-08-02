@@ -5,8 +5,8 @@ const { spawnSync } = require('child_process');
 const config = require('../lib/config');
 const pkg = require('../package.json');
 
-// 固定下载地址：文件名不带版本号，方便 update 命令直接使用
-const TARBALL_URL = 'https://cli.lantech.top/lantech-cli.tgz';
+// 下载地址按版本号动态构造：每个版本 URL 唯一，且 OSS 上只保留最新包
+const TARBALL_PREFIX = 'https://oss.lantech.top/cli/lantech-cli-';
 
 /**
  * 比较两个语义化版本号
@@ -60,8 +60,10 @@ async function fetchLatest() {
 /**
  * 执行更新：优先用接口返回的 url，无效时回退到固定 tarball 地址
  */
-function runInstall(url) {
-  const target = (typeof url === 'string' && /^https?:\/\//i.test(url)) ? url : TARBALL_URL;
+function runInstall(url, version) {
+  const target = (typeof url === 'string' && /^https?:\/\//i.test(url))
+    ? url
+    : `${TARBALL_PREFIX}${version}.tgz`;
   console.log('从 ' + target + ' 拉取最新版本 ...');
   // 用 spawnSync 直连 stdio，让 npm 的进度条/错误直接透传
   // shell:true 保证 Windows 上能找到 npm.cmd
@@ -145,7 +147,7 @@ function register(program) {
       }
 
       console.log('');
-      runInstall(latest.url);
+      runInstall(latest.url, latest.version);
     });
 }
 
