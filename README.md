@@ -8,8 +8,7 @@ LanTech 博客 CLI 工具。让 AI agent 通过命令行管理博客内容，无
 
 ```bash
 # 下载并全局安装（把 X.Y.Z 换成当前版本号）
-curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
-  | tar xz && cd package && npm install -g . && cd ..
+npm install -g https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz
 ```
 
 > **当前最新版本号**：`curl https://lantech.top/api/version/check?platform=cli` 返回的 `data.version`。
@@ -203,8 +202,7 @@ lantech-cli system status
 ### 第一步：安装 CLI
 
 ```bash
-curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
-  | tar xz && cd package && npm install -g . && cd ..
+npm install -g https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz
 ```
 
 ### 第二步：配置
@@ -271,8 +269,7 @@ curl https://lantech.top/api/version/check?platform=cli
 
 ```bash
 npm uninstall -g lantech-cli
-curl -s https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz \
-  | tar xz && cd package && npm install -g . && cd ..
+npm install -g https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz
 ```
 
 ## 卸载
