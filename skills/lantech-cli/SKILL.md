@@ -1,6 +1,12 @@
+---
+name: lantech-cli
+description: Manage LanTech blog content (articles, categories, tags, OSS image uploads, projects, stats, SSL/system status) via the lantech-cli command. Use this skill when the user wants to write, publish, or manage blog articles; upload images to OSS; or work with the LanTech blog. Also trigger on "lantech", "LanTech 博客", "写博客", "发文章", "上传封面", "上传配图", or any lantech-cli command.
+allowed-tools: Bash(lantech-cli *)
+---
+
 # lantech-cli Skill
 
-通过 CLI 管理 LanTech 博客内容。所有命令直接执行。
+通过 `lantech-cli` 管理 LanTech 博客内容。所有命令直接执行。
 
 ## 协作原则
 
@@ -8,6 +14,8 @@
 - **人类负责**：用 AI 生成图片并下载到本地、审核内容、确认发布
 - 不执行删除操作，除非用户明确要求
 - 拿不准的决策问用户，不要替用户做决定
+
+> **输出格式**：数据类命令（`article list` / `tag list` / `oss upload` 等）统一返回 JSON；只有 `system status` / `cert status` / `update` 这类纯展示用友好格式。拿到 JSON 后直接用 `jq` 或代码处理，不要替用户做表格美化。
 
 ---
 
@@ -28,17 +36,17 @@
 
 AI 提供提示词 → 用户生成并下载 → AI 上传到 OSS
 
-```
+```bash
 lantech-cli oss upload --file "用户路径" --type cover --desc "封面描述"
 ```
 
-保存返回的 URL。
+保存返回的 `cdnUrl`（即 `https://oss.lantech.top/...`），喂给 `article --cover`。
 
 ### 第三步：准备正文插图
 
-AI 描述配图 → 用户生成并下载 → AI 全部上传 → 拿到所有 URL
+AI 描述配图 → 用户生成并下载 → AI 全部上传 → 拿到所有 `cdnUrl`
 
-```
+```bash
 lantech-cli oss upload --file "路径" --type article --desc "图片描述"
 ```
 
@@ -46,20 +54,20 @@ lantech-cli oss upload --file "路径" --type article --desc "图片描述"
 
 图片 URL 直接嵌入 Markdown。长正文建议写入文件后用 `--content-file`：
 
-```
+```bash
 lantech-cli article create \
   --title "标题" \
   --content-file /tmp/article.md \
   --summary "一句话摘要" \
   --category <id> \
   --tag-ids "26,11" \
-  --cover "封面URL" \
+  --cover "https://oss.lantech.top/..." \
   --status 0
 ```
 
 ### 第五步：获取 ID
 
-```
+```bash
 lantech-cli article list --keyword "标题关键字"
 ```
 
@@ -75,7 +83,7 @@ lantech-cli article list --keyword "标题关键字"
 
 ### 文章管理
 
-```
+```bash
 article list [--page N] [--size N] [--keyword "标题"] [--status 0|1]
 article get <id>
 article create --title "标题" --content "正文" --category <id>
@@ -93,24 +101,40 @@ article delete <id> / restore <id> / recycle
 
 ### 分类 / 标签
 
-```
+```bash
 category list
-tag list | tag create --name "新标签"
+tag list | tag create --name "新标签" | tag update --id N --name "新名" | tag delete N
 ```
 
 `tag list` 查看标签 ID，`--tag-ids` 传 ID 数组。
 
 ### OSS 图片上传
 
-```
+```bash
 oss upload --file "本地路径" --type cover|article|default [--desc "描述"]
+oss register --url "<相对路径>" [--file-name <name>] [--desc "描述"]
+```
+
+- `type` 可选：`article`（blog/articles/）/ `cover`（blog/covers/）/ `avatar` / `project` / `config` / `default`（blog/misc/）
+- 成功返回 `url` / `fullUrl` / `cdnUrl` 三个字段。**文章和项目里用 `cdnUrl`**（走 CDN 域名）。
+- `oss register` 用于上传注册失败后补登记已存在于 OSS 的文件。
+
+### 项目管理
+
+```bash
+project list | create --title "..." --description "..." --url "..." --date "YYYY-MM-DD" \
+  --tags "Java,Vue" --images "url1,url2"
+project update --id N [--title ...] [--images "url1,url2"]
+project delete N
 ```
 
 ### 统计与状态
 
+```bash
+stats show | cert status | system status | permissions check
 ```
-stats show | cert status | system status
-```
+
+`permissions check` 是最常用的验证命令：返回 Key 有权限的接口列表。失败时不要瞎猜权限，提示用户去后台「AI 密钥管理」勾选。
 
 ---
 

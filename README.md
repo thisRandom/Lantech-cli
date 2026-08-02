@@ -9,7 +9,7 @@ LanTech 博客 CLI 工具。让 AI agent 通过命令行管理博客内容，无
 ```bash
 # 下载并全局安装
 curl -s -H "Referer: https://lantech.top" \
-  https://cli.lantech.top/lantech-cli.tgz \
+  https://oss.lantech.top/cli/lantech-cli.tgz \
   | tar xz && cd package && npm install -g . && cd ..
 ```
 
@@ -167,6 +167,9 @@ lantech-cli oss upload --file "D:\图片\photo.jpg" --type article
 #   project  - 项目图片（blog/projects/）
 #   config   - 配置图片（blog/config/）
 #   default  - 其他杂项（blog/misc/）
+
+# 补登记已上传到 OSS 但未注册的资源（upload 注册失败后补救）
+lantech-cli oss register --url "/blog/articles/xxx.png"
 ```
 
 上传成功后返回三个 URL：
@@ -198,7 +201,7 @@ lantech-cli system status
 
 ```bash
 curl -s -H "Referer: https://lantech.top" \
-  https://cli.lantech.top/lantech-cli.tgz \
+  https://oss.lantech.top/cli/lantech-cli.tgz \
   | tar xz && cd package && npm install -g . && cd ..
 ```
 
@@ -264,7 +267,7 @@ lantech-cli update
 也可以手动重装（等价于上面命令）：
 
 ```bash
-npm install -g https://cli.lantech.top/lantech-cli.tgz
+npm install -g https://oss.lantech.top/cli/lantech-cli.tgz
 ```
 
 ## 卸载
