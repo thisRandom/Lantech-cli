@@ -1,6 +1,6 @@
 {
   "name": "lantech-cli",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "LanTech Blog CLI - AI agent 管理博客内容的命令行工具",
   "bin": {
     "lantech-cli": "./bin/cli.js"
@@ -11,8 +11,7 @@
     "lib",
     "scripts",
     "skills",
-    "README.md",
-    "INSTALL.md"
+    "README.md"
   ],
   "scripts": {
     "postinstall": "node scripts/install-skill.js"

@@ -155,10 +155,6 @@ lantech-cli project delete 1
 ### OSS 资源管理
 
 ```bash
-# 资源列表
-lantech-cli oss list
-lantech-cli oss list --page 1 --size 20
-
 # 上传本地图片到 OSS
 lantech-cli oss upload --file "D:\图片\photo.jpg" --type article
 
@@ -175,9 +171,12 @@ lantech-cli oss register --url "/blog/articles/xxx.png"
 ```
 
 上传成功后返回三个 URL：
-- `url` —— OSS 相对路径（如 `/blog/projects/xxx.png`）
+- `url` —— OSS 相对路径（如 `/blog/projects/xxx.png`），后端数据库中即存此相对路径
 - `fullUrl` —— Aliyun OSS 直链（`https://<bucket>.<endpoint>/...`）
-- `cdnUrl` —— 博客前台使用的 CDN 域名地址（`https://oss.lantech.top/...`），可直接喂给 `project --images` / `article --cover`
+- `cdnUrl` —— 博客前台使用的 CDN 完整地址（`https://oss.lantech.top/...`），可直接喂给 `project --images` / `article --cover`
+
+> CDN 基地址 `https://oss.lantech.top` 为固定常量，CLI 直接拼接生成 `cdnUrl`，
+> 不再调用 config 接口获取（AI Key 无权访问 config 相关接口）。
 
 ### 统计与状态
 

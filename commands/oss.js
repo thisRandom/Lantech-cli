@@ -4,6 +4,10 @@ const { canCompress, compressImage } = require('../lib/compress');
 const fs = require('fs');
 const path = require('path');
 
+// 博客前台图片统一走自定义 CDN 域名，后端在数据库里只存相对路径
+// （如 /blog/articles/xxx.png），本基地址为常量，禁止调用 config 接口获取
+const CDN_BASE = 'https://oss.lantech.top';
+
 async function uploadFile(filePath, fileType, description, options = {}) {
   if (!fs.existsSync(filePath)) {
     console.error('错误：文件不存在 - ' + filePath);
@@ -87,17 +91,9 @@ async function uploadFile(filePath, fileType, description, options = {}) {
     process.exit(1);
   }
 
-  // 博客前台使用的是自定义 CDN 域名（oss.base_url），非 Aliyun 直链
-  // 拿到后可直接用于 project --images / article --cover
-  let cdnUrl = null;
-  try {
-    const cfgRes = await api.getRaw('/api/admin/config/system');
-    const cfg = cfgRes.data || cfgRes;
-    const cdnBase = cfg && cfg['oss.base_url'];
-    if (cdnBase) cdnUrl = cdnBase.replace(/\/+$/, '') + objectUrl;
-  } catch (e) {
-    // 读不到配置就算了（密钥可能没有 config:view 权限），url 和 fullUrl 仍可用
-  }
+  // 博客前台走自定义 CDN 域名，后端存储图片时只留相对路径。
+  // CDN 基地址是固定常量，AI KEY 无权访问 config 相关接口，不要再调用获取。
+  const cdnUrl = CDN_BASE + objectUrl;
 
   return {
     url: objectUrl,
@@ -121,15 +117,6 @@ function getMimeType(ext) {
 function register(program) {
   const cmd = program.command('oss')
     .description('资源管理（OSS）');
-
-  cmd.command('list')
-    .description('获取资源列表')
-    .option('--page <page>', '页码', '1')
-    .option('--size <size>', '每页条数', '20')
-    .action(async (options) => {
-      const res = await api.get('/api/admin/oss/list', { page: options.page, size: options.size });
-      output.success(res.data || res);
-    });
 
   cmd.command('upload')
     .description('上传本地图片到 OSS（默认按 type 预设压缩后上传）')

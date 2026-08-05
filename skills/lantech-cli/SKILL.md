@@ -42,6 +42,11 @@ lantech-cli oss upload --file "用户路径" --type cover --desc "封面描述"
 
 保存返回的 `cdnUrl`（即 `https://oss.lantech.top/...`），喂给 `article --cover`。
 
+> **图片基地址是常量**：所有博客图片的 CDN 基地址固定为 `https://oss.lantech.top`，
+> 后端在数据库里只存相对路径（如 `/blog/covers/xxx.png`）。
+> **永远不要调用任何 config 接口去获取基地址**——AI Key 无权访问 config 相关接口。
+> `cdnUrl` 即完整地址 = `https://oss.lantech.top` + 相对路径。
+
 ### 第三步：准备正文插图
 
 AI 描述配图 → 用户生成并下载 → AI 全部上传 → 拿到所有 `cdnUrl`
@@ -116,7 +121,8 @@ oss register --url "<相对路径>" [--file-name <name>] [--desc "描述"]
 ```
 
 - `type` 可选：`article`（blog/articles/）/ `cover`（blog/covers/）/ `avatar` / `project` / `config` / `default`（blog/misc/）
-- 成功返回 `url` / `fullUrl` / `cdnUrl` 三个字段。**文章和项目里用 `cdnUrl`**（走 CDN 域名）。
+- 成功返回三个字段：`url`（相对路径，如 `/blog/articles/xxx.png`）、`fullUrl`（阿里云直链）、`cdnUrl`（CDN 完整地址）。**文章封面、正文插图、项目图片一律用 `cdnUrl`。**
+- **CDN 基地址固定为 `https://oss.lantech.top`（常量），后端只存相对路径。禁止调用任何 config 接口获取基地址。** 若看到 `oss upload` 返回里 `cdnUrl` 形如 `https://oss.lantech.top/...` 即正确。
 - `oss register` 用于上传注册失败后补登记已存在于 OSS 的文件。
 
 ### 项目管理
@@ -134,7 +140,7 @@ project delete N
 stats show | cert status | system status | permissions check
 ```
 
-`permissions check` 是最常用的验证命令：返回 Key 有权限的接口列表。失败时不要瞎猜权限，提示用户去后台「AI 密钥管理」勾选。
+`permissions check` 是最常用的验证命令：返回 Key 有权限的接口列表。注意该列表是后端声明的白名单、**可能不全**（实测 `article get`/`publish`/`delete` 等未列出的接口也能调通）。以实际返回为准：能用就用，403 才是真没权限。失败时不要瞎猜权限，提示用户去后台「AI 密钥管理」勾选。
 
 ---
 
