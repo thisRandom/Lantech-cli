@@ -104,6 +104,9 @@ lantech-cli article restore 123
 lantech-cli article recycle
 ```
 
+> **正文 Markdown 规范**：不要写一级标题 `#`。文章标题由 `--title` 单独提供，
+> 前端渲染时已经是页面唯一的 H1；正文章节一律从 `##` 开始，往下依次用 `###`、`####`。
+
 ### 分类管理
 
 ```bash

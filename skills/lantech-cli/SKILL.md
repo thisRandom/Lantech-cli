@@ -59,6 +59,11 @@ lantech-cli oss upload --file "路径" --type article --desc "图片描述"
 
 图片 URL 直接嵌入 Markdown。长正文建议写入文件后用 `--content-file`：
 
+> **标题层级：正文禁止出现一级标题 `#`。**
+> 文章标题由 `--title` 单独提供，前端渲染时已经是页面唯一的 H1。
+> 正文里的章节**一律从 `##` 开始**，往下依次用 `###`、`####`，不要跳级。
+> 写 `# xxx` 会让页面出现两个一级标题，层级重复、影响 SEO 和目录生成。
+
 ```bash
 lantech-cli article create \
   --title "标题" \
@@ -103,6 +108,7 @@ article delete <id> / restore <id> / recycle
 
 > `update` 只传需要改的字段即可，其余自动保留。
 > 长正文建议用 `--content-file` 从文件读取，避免 shell 转义问题。
+> 正文 Markdown **不要写一级标题 `#`**，章节从 `##` 起（详见「第四步：撰写正文」）。
 
 ### 分类 / 标签
 
