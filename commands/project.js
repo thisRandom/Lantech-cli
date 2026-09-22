@@ -15,7 +15,7 @@ function parseImages(raw) {
 async function resolveTagIds(tagsCsv) {
   const names = tagsCsv.split(',').map(t => t.trim()).filter(Boolean);
   if (!names.length) return [];
-  const res = await api.get('/api/admin/tag/list');
+  const res = await api.get('/admin/tag/list');
   const all = res.data || res;
   const map = new Map((all || []).map(t => [t.name, t.id]));
   const missing = names.filter(n => !map.has(n));
@@ -33,7 +33,7 @@ function register(program) {
   cmd.command('list')
     .description('获取项目列表')
     .action(async () => {
-      const res = await api.get('/api/project/list');
+      const res = await api.get('/project/list');
       output.success(res.data || res);
     });
 
@@ -57,7 +57,7 @@ function register(program) {
         data.tagIds = await resolveTagIds(options.tags);
       }
       if (options.images) data.images = parseImages(options.images);
-      await api.post('/api/admin/project/save', data);
+      await api.post('/admin/project/save', data);
       output.successWithMessage(null, '项目已创建');
     });
 
@@ -73,7 +73,7 @@ function register(program) {
     .option('--images <urls>', '图片 URL，逗号分隔')
     .action(async (options) => {
       // 后端 save 是全量覆盖（会 delete 关联表再 insert），必须先把当前值取回来做合并
-      const listRes = await api.get('/api/project/list');
+      const listRes = await api.get('/project/list');
       const list = listRes.data || listRes;
       const cur = (list || []).find(p => p.id === parseInt(options.id));
       if (!cur) {
@@ -108,7 +108,7 @@ function register(program) {
         }));
       }
 
-      await api.post('/api/admin/project/save', data);
+      await api.post('/admin/project/save', data);
       output.successWithMessage(null, '项目已更新');
     });
 
@@ -116,7 +116,7 @@ function register(program) {
     .description('删除项目')
     .argument('<id>', '项目 ID')
     .action(async (id) => {
-      await api.del('/api/admin/project/delete/' + id);
+      await api.del('/admin/project/delete/' + id);
       output.successWithMessage(null, '项目已删除');
     });
 }

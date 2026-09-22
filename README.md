@@ -11,7 +11,7 @@ LanTech 博客 CLI 工具。让 AI agent 通过命令行管理博客内容，无
 npm install -g https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz
 ```
 
-> **当前最新版本号**：`curl https://lantech.top/api/version/check?platform=cli` 返回的 `data.version`。
+> **当前最新版本号**：`curl https://api.lantech.top/version/check?platform=cli` 返回的 `data.version`。
 >
 > `npm install -g` 会自动触发 postinstall，把 skill 注册到 `~/.claude/skills/lantech-cli/SKILL.md`。装完新开一个 Claude 会话，输入 `/lantech-cli` 即可让 agent 通过本 CLI 管理博客。
 
@@ -34,8 +34,8 @@ lantech-cli <command>
 # 设置 API Key
 lantech-cli config set --key "lantech_你的API密钥"
 
-# 设置服务器地址（可选，默认 https://lantech.top）
-lantech-cli config set --key "xxx" --url "https://lantech.top"
+# 设置服务器地址（可选，默认 https://api.lantech.top）
+lantech-cli config set --key "xxx" --url "https://api.lantech.top"
 
 # 查看当前配置
 lantech-cli config show
@@ -264,7 +264,7 @@ lantech-cli article publish <id>
 先查最新版本号：
 
 ```bash
-curl https://lantech.top/api/version/check?platform=cli
+curl https://api.lantech.top/version/check?platform=cli
 ```
 
 如果 `data.version` 比当前版本（`lantech-cli -V`）新，用新版本号重新执行安装命令即可。卸载旧版本再装新的：

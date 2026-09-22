@@ -8,7 +8,7 @@ function register(program) {
   cmd.command('list')
     .description('获取标签列表')
     .action(async () => {
-      const res = await api.get('/api/admin/tag/list');
+      const res = await api.get('/admin/tag/list');
       output.success(res.data || res);
     });
 
@@ -16,7 +16,7 @@ function register(program) {
     .description('新增标签')
     .requiredOption('--name <name>', '标签名称')
     .action(async (options) => {
-      await api.post('/api/admin/tag/add', { name: options.name });
+      await api.post('/admin/tag/add', { name: options.name });
       output.successWithMessage(null, '标签已创建');
     });
 
@@ -25,7 +25,7 @@ function register(program) {
     .requiredOption('--id <id>', '标签 ID')
     .requiredOption('--name <name>', '新名称')
     .action(async (options) => {
-      await api.put('/api/admin/tag/update', { id: parseInt(options.id), name: options.name });
+      await api.put('/admin/tag/update', { id: parseInt(options.id), name: options.name });
       output.successWithMessage(null, '标签已更新');
     });
 
@@ -33,7 +33,7 @@ function register(program) {
     .description('删除标签')
     .argument('<id>', '标签 ID')
     .action(async (id) => {
-      await api.del(`/api/admin/tag/delete/${id}`);
+      await api.del(`/admin/tag/delete/${id}`);
       output.successWithMessage(null, '标签已删除');
     });
 
@@ -42,7 +42,7 @@ function register(program) {
     .requiredOption('--ids <ids>', '标签 ID，逗号分隔')
     .action(async (options) => {
       const ids = options.ids.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
-      await api.del('/api/admin/tag/delete/batch', { data: { ids } });
+      await api.del('/admin/tag/delete/batch', { data: { ids } });
       output.successWithMessage(null, `已删除 ${ids.length} 个标签`);
     });
 }

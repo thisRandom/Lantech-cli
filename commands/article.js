@@ -18,7 +18,7 @@ function register(program) {
       if (options.keyword) params.keyword = options.keyword;
       if (options.status !== undefined) params.status = parseInt(options.status);
       if (options.category) params.categoryId = parseInt(options.category);
-      const res = await api.get('/api/admin/article/list', params);
+      const res = await api.get('/admin/article/list', params);
       output.success(res.data || res);
     });
 
@@ -26,7 +26,7 @@ function register(program) {
     .description('获取文章详情')
     .argument('<id>', '文章 ID')
     .action(async (id) => {
-      const res = await api.get(`/api/admin/article/${id}`);
+      const res = await api.get(`/admin/article/${id}`);
       output.success(res.data || res);
     });
 
@@ -60,7 +60,7 @@ function register(program) {
       if (options.summary) data.summary = options.summary;
       if (options.tagIds) data.tagIds = options.tagIds.split(',').map(t => parseInt(t.trim())).filter(n => !isNaN(n));
       if (options.cover) data.cover = options.cover;
-      const res = await api.post('/api/admin/article/save', data);
+      const res = await api.post('/admin/article/save', data);
       output.successWithMessage(res.data || res, '文章已创建（草稿状态）');
     });
 
@@ -76,7 +76,7 @@ function register(program) {
     .option('--status <status>', '0=草稿 1=发布')
     .option('--cover <url>', '封面图 URL')
     .action(async (id, options) => {
-      const res = await api.get(`/api/admin/article/${id}`);
+      const res = await api.get(`/admin/article/${id}`);
       const cur = res.data || res;
       let content = options.content || cur.content;
       if (options.contentFile) {
@@ -96,7 +96,7 @@ function register(program) {
       if (options.cover) data.cover = options.cover;
       else if (cur.cover) data.cover = cur.cover;
       if (options.tagIds) data.tagIds = options.tagIds.split(',').map(t => parseInt(t.trim())).filter(n => !isNaN(n));
-      await api.post('/api/admin/article/save', data);
+      await api.post('/admin/article/save', data);
       output.successWithMessage(null, '文章已更新');
     });
 
@@ -104,7 +104,7 @@ function register(program) {
     .description('发布文章（草稿→发布）')
     .argument('<id>', '文章 ID')
     .action(async (id) => {
-      await api.put(`/api/admin/article/status/${id}?status=1`);
+      await api.put(`/admin/article/status/${id}?status=1`);
       output.successWithMessage(null, '文章已发布');
     });
 
@@ -112,7 +112,7 @@ function register(program) {
     .description('下架文章（发布→草稿）')
     .argument('<id>', '文章 ID')
     .action(async (id) => {
-      await api.put(`/api/admin/article/status/${id}?status=0`);
+      await api.put(`/admin/article/status/${id}?status=0`);
       output.successWithMessage(null, '文章已下架为草稿');
     });
 
@@ -120,14 +120,14 @@ function register(program) {
     .description('删除文章（移至回收站）')
     .argument('<id>', '文章 ID')
     .action(async (id) => {
-      await api.del(`/api/admin/article/${id}`);
+      await api.del(`/admin/article/${id}`);
       output.successWithMessage(null, '文章已移至回收站');
     });
 
   cmd.command('recycle')
     .description('查看回收站')
     .action(async () => {
-      const res = await api.get('/api/admin/article/recycle');
+      const res = await api.get('/admin/article/recycle');
       output.success(res.data || res);
     });
 
@@ -135,7 +135,7 @@ function register(program) {
     .description('从回收站恢复文章')
     .argument('<id>', '文章 ID')
     .action(async (id) => {
-      await api.put(`/api/admin/article/${id}/restore`);
+      await api.put(`/admin/article/${id}/restore`);
       output.successWithMessage(null, '文章已恢复');
     });
 }

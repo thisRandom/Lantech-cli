@@ -7,7 +7,7 @@ function register(program) {
     .argument('[action]', 'check（默认）')
     .action(async (action) => {
       try {
-        const res = await api.get('/api/admin/ai/docs');
+        const res = await api.get('/admin/ai/docs');
         const data = res.data || res;
         const endpoints = data.endpoints || [];
         console.log('✓ 认证成功！API Key 有效');

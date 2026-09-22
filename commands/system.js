@@ -41,14 +41,13 @@ function confirm(question) {
 }
 
 /**
- * 拉取最新版本信息（公开接口，无需 API Key，但必须带 Referer 否则被拦截）
+ * 拉取最新版本信息（公开接口，无需 API Key）
  */
 async function fetchLatest() {
   const base = config.getBaseUrl();
-  const res = await axios.get(base + '/api/version/check', {
+  const res = await axios.get(base + '/version/check', {
     params: { platform: 'cli' },
     timeout: 15000,
-    headers: { 'Referer': config.getReferer() },
   });
   const body = res.data;
   if (!body || body.code !== 200 || !body.data) {
@@ -88,7 +87,7 @@ function register(program) {
   cmd.command('status')
     .description('查看系统运行状态（CPU、内存等）')
     .action(async () => {
-      const res = await api.get('/api/admin/system/status');
+      const res = await api.get('/admin/system/status');
       const data = res.data || res;
 
       console.log('🖥️  系统运行状态');

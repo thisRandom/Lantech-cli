@@ -7,7 +7,7 @@ function register(program) {
   cmd.command('status')
     .description('查看 SSL 证书状态')
     .action(async () => {
-      const res = await api.get('/api/admin/cert/status');
+      const res = await api.get('/admin/cert/status');
       const data = res.data || res;
 
       console.log('🔒 SSL 证书状态');

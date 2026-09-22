@@ -8,7 +8,7 @@ function register(program) {
   cmd.command('list')
     .description('获取分类列表')
     .action(async () => {
-      const res = await api.get('/api/category/list');
+      const res = await api.get('/category/list');
       output.success(res.data || res);
     });
 }

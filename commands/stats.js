@@ -8,8 +8,8 @@ function register(program) {
     .description('显示博客统计数据')
     .action(async () => {
       const [baseRes, aiRes] = await Promise.all([
-        api.get('/api/admin/stats/baseData'),
-        api.get('/api/admin/stats/aiData').catch(() => ({ data: null })),
+        api.get('/admin/stats/baseData'),
+        api.get('/admin/stats/aiData').catch(() => ({ data: null })),
       ]);
 
       const base = baseRes.data || baseRes;

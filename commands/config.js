@@ -8,7 +8,7 @@ function register(program) {
   cmd.command('set')
     .description('设置 API Key 和地址')
     .option('--key <key>', 'API Key')
-    .option('--url <url>', 'API 地址（默认 https://lantech.top）')
+    .option('--url <url>', 'API 地址（默认 https://api.lantech.top）')
     .action((options) => {
       if (!options.key) {
         console.error('错误：请指定 --key 参数');

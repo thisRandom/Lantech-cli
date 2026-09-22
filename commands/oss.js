@@ -40,7 +40,7 @@ async function uploadFile(filePath, fileType, description, options = {}) {
     process.exit(1);
   }
 
-  const signRes = await api.get('/api/admin/oss/signature', { type: fileType });
+  const signRes = await api.get('/admin/oss/signature', { type: fileType });
   const sign = signRes.data || signRes;
 
   const timestamp = Date.now();
@@ -83,7 +83,7 @@ async function uploadFile(filePath, fileType, description, options = {}) {
     description: description || 'CLI 上传',
   };
   try {
-    await api.postRaw('/api/admin/oss/register', registerPayload);
+    await api.postRaw('/admin/oss/register', registerPayload);
   } catch (e) {
     console.error('错误：文件已上传到 OSS，但注册到资源库失败：' + e.message);
     console.error('文件地址（已存在于 OSS）：' + baseUrl + objectUrl);
@@ -156,7 +156,7 @@ function register(program) {
         mimeType: options.mimeType || getMimeType(path.extname(options.url)),
         description: options.desc || 'CLI 补登记',
       };
-      await api.post('/api/admin/oss/register', data);
+      await api.post('/admin/oss/register', data);
       output.successWithMessage(null, '资源已登记');
     });
 }
