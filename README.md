@@ -18,6 +18,9 @@ npm install -g https://oss.lantech.top/cli/lantech-cli-X.Y.Z.tgz
 ### 本地开发
 
 ```bash
+# 使用 pnpm 12.31.0 安装开发依赖
+pnpm install --frozen-lockfile
+
 # 项目目录下直接运行
 node bin/cli.js <command>
 
